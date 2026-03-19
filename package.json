@@ -1,0 +1,48 @@
+{
+  "name": "openclaw-linkedin-prospector",
+  "version": "1.0.0",
+  "description": "OpenClaw-based LinkedIn prospecting pipeline for automated lead generation, research, connection, and personalized outreach",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.ts",
+    "start:pipeline": "tsx src/pipeline.ts",
+    "start:finder": "tsx src/skills/prospect-finder/index.ts",
+    "start:researcher": "tsx src/skills/researcher/index.ts",
+    "start:connector": "tsx src/skills/connection-manager/index.ts",
+    "start:messenger": "tsx src/skills/message-composer/index.ts",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/db/seed.ts",
+    "lint": "eslint src/",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "chromium-bidi": "^0.9.0",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.38.0",
+    "linkedom": "^0.18.6",
+    "nanoid": "^5.0.9",
+    "openclaw": "^0.9.0",
+    "p-queue": "^8.0.1",
+    "p-retry": "^6.2.1",
+    "playwright": "^1.50.0",
+    "winston": "^3.17.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.0",
+    "drizzle-kit": "^0.30.0",
+    "eslint": "^9.17.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

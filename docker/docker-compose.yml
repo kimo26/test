@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  prospector:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: linkedin-prospector
+    env_file:
+      - ../.env
+    volumes:
+      - ../data:/app/data
+    environment:
+      - BROWSER_HEADLESS=true
+      - DATABASE_PATH=/app/data/prospects.db
+      - LOG_DIR=/app/data/logs
+      - CHROME_USER_DATA_DIR=/app/data/chrome-profile
+    # Run the full pipeline once
+    command: ["run"]
+    restart: "no"
+
+  prospector-loop:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: linkedin-prospector-loop
+    env_file:
+      - ../.env
+    volumes:
+      - ../data:/app/data
+    environment:
+      - BROWSER_HEADLESS=true
+      - DATABASE_PATH=/app/data/prospects.db
+      - LOG_DIR=/app/data/logs
+      - CHROME_USER_DATA_DIR=/app/data/chrome-profile
+    # Run the pipeline continuously every 2 hours
+    command: ["loop", "120"]
+    restart: unless-stopped

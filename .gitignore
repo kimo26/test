@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-journal
+.env
+.env.local
+chrome-profile/
+logs/
+*.log
+.DS_Store
